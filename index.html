@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercícios JavaScript</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        section { border-bottom: 1px solid #ccc; padding: 15px 0; }
+        input { margin-bottom: 5px; }
+        .res { color: blue; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <section>
+        <h2>1. Contar Vogais</h2>
+        <input type="text" id="inputTexto" placeholder="Digite uma frase">
+        <button onclick="executarContarVogais()">Contar</button>
+        <p class="res" id="resVogais"></p>
+    </section>
+
+    <section>
+        <h2>2. Fatorial</h2>
+        <input type="number" id="inputFatorial" placeholder="Digite n">
+        <button onclick="executarFatorial()">Calcular Fatorial</button>
+        <p class="res" id="resFatorial"></p>
+    </section>
+
+    <section>
+        <h2>3. Conversor de Temperatura</h2>
+        <input type="number" id="tempValor" placeholder="Valor">
+        <button onclick="executarCtoF()">C para F</button>
+        <button onclick="executarFtoC()">F para C</button>
+        <p class="res" id="resTemp"></p>
+    </section>
+
+    <section>
+        <h2>4 e 5. Array (Média e Pares)</h2>
+        <input type="text" id="inputArray" placeholder="Ex: 10, 5, 8, 2">
+        <button onclick="executarMedia()">Calcular Média</button>
+        <button onclick="executarPares()">Filtrar Pares</button>
+        <p class="res" id="resArray"></p>
+    </section>
+
+    <script>
+        // --- FUNÇÕES LÓGICAS ---
+
+        // 1. Vogais
+        function contarVogais(texto) {
+            const vogais = texto.match(/[aeiouáéíóúãõ]/gi);
+            return vogais ? vogais.length : 0;
+        }
+
+        // 2. Fatorial (Usando recursividade)
+        function fatorial(n) {
+            if (n < 0) return "Erro (negativo)";
+            if (n === 0 || n === 1) return 1;
+            return n * fatorial(n - 1);
+        }
+
+        // 3. Temperatura
+        function celsiusParaFahrenheit(c) { return (c * 9/5) + 32; }
+        function fahrenheitParaCelsius(f) { return (f - 32) * 5/9; }
+
+        // 4. Média
+        function calcularMedia(arr) {
+            let soma = arr.reduce((acc, curr) => acc + curr, 0);
+            return (soma / arr.length).toFixed(2);
+        }
+
+        // 5. Pares
+        function retornarPares(arr) {
+            return arr.filter(n => n % 2 === 0);
+        }
+
+        // --- FUNÇÕES DE INTERFACE (CHAMADAS PELOS BOTÕES) ---
+
+        function executarContarVogais() {
+            let txt = document.getElementById("inputTexto").value;
+            document.getElementById("resVogais").innerText = "Total de vogais: " + contarVogais(txt);
+        }
+
+        function executarFatorial() {
+            let n = Number(document.getElementById("inputFatorial").value);
+            document.getElementById("resFatorial").innerText = "Resultado: " + fatorial(n);
+        }
+
+        function executarCtoF() {
+            let v = Number(document.getElementById("tempValor").value);
+            document.getElementById("resTemp").innerText = v + "°C = " + celsiusParaFahrenheit(v).toFixed(2) + "°F";
+        }
+
+        function executarFtoC() {
+            let v = Number(document.getElementById("tempValor").value);
+            document.getElementById("resTemp").innerText = v + "°F = " + fahrenheitParaCelsius(v).toFixed(2) + "°C";
+        }
+
+        // Auxiliar para transformar a string do input "1,2,3" em um array real [1,2,3]
+        function obterArray() {
+            let str = document.getElementById("inputArray").value;
+            return str.split(',').map(Number);
+        }
+
+        function executarMedia() {
+            let arr = obterArray();
+            document.getElementById("resArray").innerText = "Média: " + calcularMedia(arr);
+        }
+
+        function executarPares() {
+            let arr = obterArray();
+            document.getElementById("resArray").innerText = "Números pares: " + retornarPares(arr).join(", ");
+        }
+    </script>
+</body>
+</html>
